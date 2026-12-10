@@ -99,7 +99,7 @@ inherit gitpkgv python3native python3targetconfig
 PV = "${PYTHON_BASEVERSION}+git"
 PKGV = "${PYTHON_BASEVERSION}+git${GITPKGV}"
 
-ENIGMA2_BRANCH ?= "scarthgap"
+ENIGMA2_BRANCH ?= "wrynose"
 GITHUB_URI ?= "git://github.com"
 
 SRC_URI = "${GITHUB_URI}/OpenPLi/enigma2.git;branch=${ENIGMA2_BRANCH};protocol=https \
