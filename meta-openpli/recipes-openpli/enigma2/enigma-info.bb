@@ -89,7 +89,7 @@ TIMERWAKEUP_MODE ?= "${@bb.utils.contains_any("MACHINE_FEATURES", "TIMERWAKEUP",
 
 INFOFILE = "${libdir}/enigma.info"
 
-do_install[nostamp] = "1"
+do_install[nostamp] = True
 
 do_install() {
 # Python version
