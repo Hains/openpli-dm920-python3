@@ -78,6 +78,36 @@ do_install:append() {
     oe_runmake headers_install INSTALL_HDR_PATH=${D}${exec_prefix}/src/linux-${KERNEL_VERSION} ARCH=${ARCH}
 }
 
+#oe-core's kernel_source_manifest matches kbuild's "savedcmd_" lines, which
+# Linux only gained in 5.x. Older kernels write "cmd_" lines, so the grep
+# matched nothing and its exit status 1 aborted do_shared_workdir. Accept both
+# prefixes and tolerate a kernel where no object was built with the target
+# compiler.
+kernel_source_manifest() {
+	(
+		cd ${B}
+		# The .cmd files hold millions of lines: a UTF-8 locale is ~40x slower
+		export LC_ALL=C
+
+		cmds=${T}/kernel-source-cmds
+		paths=${T}/kernel-source-paths
+
+		target_cc="^(saved)?cmd_[^ ]+ := ([^ ]*ccache )?${HOST_PREFIX}"
+		find . -name '.*.cmd' -exec grep -l -E "$target_cc" {} + > $cmds || true
+
+		xargs -r grep -hF "${S}/" < $cmds | sort -u | \
+			grep -o "${S}/[^ ]*" | sort -u > $paths
+
+		xargs -r realpath -m --relative-to=${S} < $paths | \
+			grep -v '^\.\./' | sort -u | \
+			while read f; do
+				if [ -f "${S}/$f" ]; then
+					echo "$f"
+				fi
+			done
+	)
+}
+
 PACKAGES =+ "kernel-headers"
 FILES:kernel-headers = "${exec_prefix}/src/linux*"
 
