@@ -3,7 +3,7 @@
 	url = https://git.openembedded.org/bitbake
 [submodule "meta-openembedded"]
 	path = meta-openembedded
-	url = https://github.com/Hains/meta-openembedded.git
+	url = https://git.openembedded.org/meta-openembedded
 [submodule "openembedded-core"]
 	path = openembedded-core
 	url = https://git.openembedded.org/openembedded-core
