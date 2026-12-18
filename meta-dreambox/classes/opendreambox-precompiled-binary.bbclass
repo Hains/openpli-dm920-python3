@@ -26,7 +26,7 @@ do_install() {
     chown -hR root:root ${D}
 }
 
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 INHIBIT_SYSROOT_STRIP = True
 
 INSANE_SKIP:${PN}:append = " already-stripped file-rdeps"

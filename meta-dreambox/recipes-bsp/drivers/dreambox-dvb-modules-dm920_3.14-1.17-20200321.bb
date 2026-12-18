@@ -14,7 +14,7 @@ SRC_URI = "file://dreambox-dvb-modules-dm920-3.14-1.17-20200321.tar.xz"
 
 inherit module-base
 
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 INHIBIT_SYSROOT_STRIP = True
 
 INSANE_SKIP:${PN}:append = " already-stripped"

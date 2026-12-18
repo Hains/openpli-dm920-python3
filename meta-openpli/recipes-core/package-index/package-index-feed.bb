@@ -1,7 +1,7 @@
 SUMMARY = "Rebuilds the package index"
 LICENSE = "MIT"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 PACKAGES = ""
 
 PACKAGEINDEXDEPS += "openpli-enigma2-feed:do_rm_work package-index:do_rm_work"
@@ -25,5 +25,5 @@ python do_package_index() {
     generate_index_files(d)
 }
 addtask do_package_index before do_build
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 

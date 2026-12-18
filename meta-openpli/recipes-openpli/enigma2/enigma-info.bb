@@ -15,7 +15,7 @@ deltask configure
 deltask compile
 deltask source_date_epoch
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 PV = "${DISTRO_VERSION}"
