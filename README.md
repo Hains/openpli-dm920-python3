@@ -1,11 +1,11 @@
 Build environment for dreambox 920 with Python 3.<br><br>
 
 -Submodules bitbake, openembedded-core and meta-openembedded from master branch,<br>
-&nbsp;with git snapshot of December 4, 2026.<br>
+&nbsp;with git snapshot of December 22, 2026.<br>
 -GCC 16.2.0<br>
 -Glibc 2.44<br>
 -GStreamer 1.28.9<br>
--Python 3.15.2<br>
+-Python 3.15.3<br>
 -OpenSSL 4.1.1<br>
 -Busybox 1.38.0<br>
 and more.<br>
