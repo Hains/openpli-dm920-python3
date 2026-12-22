@@ -52,6 +52,6 @@ FILES_SOLIBSDEV = ""
 
 INSANE_SKIP:${PN} += "already-stripped ldflags"
 
-do_package_qa[noexec] = "1"
+do_package_qa[noexec] = True
 
 CFLAGS += "-Wno-error=implicit-function-declaration"

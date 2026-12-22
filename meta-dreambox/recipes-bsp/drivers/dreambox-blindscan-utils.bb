@@ -23,4 +23,4 @@ do_install() {
     cp -r * ${D}
 }
 
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True

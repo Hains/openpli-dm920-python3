@@ -15,7 +15,7 @@ deltask configure
 deltask compile
 deltask source_date_epoch
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 PV = "${DISTRO_VERSION}"
@@ -89,7 +89,7 @@ TIMERWAKEUP_MODE ?= "${@bb.utils.contains_any("MACHINE_FEATURES", "TIMERWAKEUP",
 
 INFOFILE = "${libdir}/enigma.info"
 
-do_install[nostamp] = "1"
+do_install[nostamp] = True
 
 do_install() {
 # Python version
