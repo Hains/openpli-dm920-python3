@@ -9,8 +9,8 @@ DEPENDS = "ninja-native cmake-native python3-scikit-build-core-native"
 
 PYPI_PACKAGE = "levenshtein"
 
-SRC_URI[md5sum] = "2a7a6257cdacb26e36e86a31eeecfe7a"
-SRC_URI[sha256sum] = "3df1c12bf5e485774d6387f3894271ef3724414ecc20dd238ae4d2333e093c83"
+SRC_URI[md5sum] = "2707418ffa183af63555876eea93a0a1"
+SRC_URI[sha256sum] = "3a465bccb3baf0de3d12a06ea260c0eac7d806170106db58d42489757f4d0c0c"
 
 inherit pypi python_setuptools_build_meta
 
