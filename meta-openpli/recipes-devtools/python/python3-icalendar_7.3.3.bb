@@ -9,7 +9,7 @@ RDEPENDS:${PN} = "python3-pytz python3-dateutil"
 
 inherit pypi python_hatchling
 
-SRC_URI[md5sum] = "db37770cefe75492fdb29ecaf3f746fc"
-SRC_URI[sha256sum] = "7bd001c8e648205e1bde5c6a5b77096598e8d0893dcf57755c6c597635620132"
+SRC_URI[md5sum] = "2c46f11f5a505f4d355a782d88ab801f"
+SRC_URI[sha256sum] = "816a74360ad679c93d2c1db00a44d30cef490f4c3d8d62e4d0e40bd5d1cd5082"
 
 include python3-package-split.inc
