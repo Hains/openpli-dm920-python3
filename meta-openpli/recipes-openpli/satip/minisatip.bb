@@ -3,7 +3,7 @@ MAINTAINER = "catalinii"
 require conf/license/openpli-gplv2.inc
 
 HOMEPAGE = "https://minisatip.org/"
-DEPENDS = "libdvbcsa openssl"
+DEPENDS = "libdvbcsa openssl nlohmann-json"
 RDEPENDS:${PN} = "libdvbcsa openssl"
 
 SRC_URI = " \
@@ -11,10 +11,7 @@ SRC_URI = " \
     file://minisatip.sh \
     "
 
-UPSTREAMVERSION = "1.0d"
-PV = "${UPSTREAMVERSION}+git"
-
-BUILD = "${WORKDIR}/git"
+PV = "2.0.247+git"
 
 inherit cmake update-rc.d
 
@@ -22,7 +19,7 @@ INITSCRIPT_NAME = "minisatip"
 
 INITSCRIPT_PARAMS = "defaults 80"
 
-EXTRA_OECONF = "--disable-netcv"
+EXTRA_OECMAKE += "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
 
 do_configure:prepend () {
 }
